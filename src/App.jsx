@@ -7,6 +7,8 @@ import Edit from "./pages/Edit";
 import Notfound from "./pages/Notfound";
 import { createContext, useReducer, useRef } from "react";
 
+
+
 const mockData = [
   {
     id: 1,
@@ -77,31 +79,10 @@ function App() {
       id,
     });
   };
+
+  
   return (
     <>
-      <button
-        onClick={() => {
-          onCreate(new Date().getTime(), 1, "hello");
-        }}
-      >
-        일기추가 test
-      </button>
-      <button
-        onClick={() => {
-          onUpdate(1, new Date().getTime(), 3, "수정된 일기입니다");
-        }}
-      >
-        일기수정 test
-      </button>
-
-      <button
-        onClick={() => {
-          onDelete(1);
-        }}
-      >
-        일기삭제 test
-      </button>
-
       <DiaryStateContext.Provider value={data}>
         <DiaryDispatchContext.Provider value={{ onCreate, onUpdate, onDelete }}>
           <Routes>
