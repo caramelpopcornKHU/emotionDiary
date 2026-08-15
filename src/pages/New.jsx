@@ -2,9 +2,16 @@ import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import Header from "../components/Header";
 import Editer from "../components/Editer";
+import { useContext } from "react";
+import { DiaryDispatchContext } from "../App";
 
 const New = () => {
   const nav = useNavigate();
+  const { onCreate } = useContext(DiaryDispatchContext);
+  const onSubmit = (input) => {
+    onCreate(input.createdDate.getTime(), input.emotionId, input.content);
+    nav("/", { replace: true });
+  };
 
   return (
     <div>
@@ -14,12 +21,12 @@ const New = () => {
           <Button
             text={"<뒤로 가기"}
             onClick={() => {
-              nav("/");
+              nav(-1);
             }}
           />
         }
       />
-      <Editer />
+      <Editer onSubmit={onSubmit} />
     </div>
   );
 };
